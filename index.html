@@ -731,29 +731,29 @@ function genTasveer(){
   r.textContent="Tasveer ban rahi hai… 20–40 second lag sakte hain. (Free tareeqa — aik tasveer ke baad agli ke liye 45 second ka waqfa.)";
   var seed=Math.floor(Math.random()*1000000);
   var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width=1024&height=1024&nologo=true&seed="+seed;
-  function attempt(waitMs, retried){
-    setTimeout(function(){
-      fetch(url).then(function(resp){
-        if(resp.status===402){ var e=new Error("free limit"); e.retry=true; throw e; }
-        if(!resp.ok){ throw new Error("HTTP "+resp.status); }
-        return resp.blob();
-      }).then(function(blob){
-        if(!/^image\//.test(blob.type||"")){ throw new Error("image nahi mili"); }
-        showGenImage(r,p,URL.createObjectURL(blob));
-      }).catch(function(err){
-        if(err && err.retry && !retried){
-          r.textContent="Free limit — 45 second ruk kar dobara try ho raha hai…";
-          attempt(45000, true);
-        } else if(GEM_KEY){
-          r.textContent="Free wala tareeqa nahi chala — Gemini se try ho raha hai…";
-          genTasveerGemini(p,r);
-        } else {
-          r.textContent="Tasveer nahi bani — thori dair baad dobara try karo.";
-        }
-      });
-    }, waitMs||0);
+  var tries=0;
+  function attempt(){
+    tries++;
+    fetch(url).then(function(resp){
+      if(resp.status===402){ var e=new Error("free limit"); e.retry=true; throw e; }
+      if(!resp.ok){ throw new Error("HTTP "+resp.status); }
+      return resp.blob();
+    }).then(function(blob){
+      if(!/^image\//.test(blob.type||"")){ throw new Error("image nahi mili"); }
+      showGenImage(r,p,URL.createObjectURL(blob));
+    }).catch(function(err){
+      if(err && err.retry && tries<4){
+        r.textContent="Free limit — 45 second ruk kar dobara try ho raha hai… (koshish "+(tries+1)+"/4)";
+        setTimeout(attempt, 45000);
+      } else if(GEM_KEY){
+        r.textContent="Free wala tareeqa nahi chala — Gemini se try ho raha hai…";
+        genTasveerGemini(p,r);
+      } else {
+        r.textContent="Tasveer nahi bani — free limit lagi hui hai, 1–2 minute baad dobara try karo.";
+      }
+    });
   }
-  attempt(0, false);
+  attempt();
 }
 function geminiChat(text,cb){
   gemHistory.push({role:"user",parts:[{text:text}]});
