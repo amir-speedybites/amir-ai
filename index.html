@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Amir AI FREE build 20261205: sab text tools bina key ke free (Pollinations text); tasveer free (Pollinations image); AI Video free ~3 clips/week (1.5 pollen/week) -->
 <html lang="ur">
 <head>
 <meta charset="utf-8" />
@@ -232,7 +233,7 @@
     <nav class="tool-list" id="toolList"></nav>
 
     <div class="side-foot">
-      Jawab sunne ke liye speaker wala button dabao. Mic se bol kar bhi likh sakte ho — Urdu ya English, dono chalega.
+      Jawab sunne ke liye speaker wala button dabao. Mic se bol kar bhi likh sakte ho — Urdu ya English, dono chalega.<br><span style="opacity:.7">Amir AI • FREE version 2026-12-05 — sab tools free, koi key nahi</span>
     </div>
   </aside>
 
@@ -251,7 +252,7 @@
 
         <div class="welcome" id="welcomeCard">
           <h2>Assalamu Alaikum, Amir!</h2>
-          <p>Main Amir AI hoon — tumhara apna AI assistant. Neeche se koi kaam chuno ya seedha apna sawal likh do — cricket, kahani, caption, video idea, tarjuma, hisaab, jo chahiye.</p>
+          <p>Main Amir AI hoon — tumhara apna AI assistant. Neeche se koi kaam chuno ya seedha apna sawal likh do — cricket, kahani, caption, video idea, tarjuma, hisaab, jo chahiye. Sab kuch bilkul FREE hai — koi key nahi chahiye.</p>
           <div class="chips" id="quickChips"></div>
         </div>
 
@@ -272,7 +273,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
       </div>
-      <p class="hint">Bina key ke bunyadi jawab yahin milte hain. Asli AI chat aur tasveer ke liye Gemini key connect karo — key save kar lo to agle dafa khud connect ho jayegi.</p>
+      <p class="hint">Sab kuch FREE hai — koi key nahi chahiye! Chat, kahani, caption, tarjuma, tasveer — sab bina key ke chalte hain. (AI Video: haftay mein ~3 free clips.)</p>
     </div>
   </main>
 </div>
@@ -282,6 +283,7 @@
 <script>
 (function(){
 "use strict";
+var APP_VERSION="20261205-free"; /* sab tools free — Pollinations text/image, bina key */
 
 /* ================= TOOLS DATA ================= */
 var TOOLS = [
@@ -293,7 +295,7 @@ var TOOLS = [
   {id:"tasveer",  name:"Tasveer Banao",  desc:"AI se image (free)",            icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'},
   {id:"videobanao", name:"Video Banao", desc:"Photos se asal video file", icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/>'},
   {id:"aivideo",  name:"AI Video",     desc:"Asli AI video clip",           icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/><circle cx="12" cy="12" r="3"/>'},
-  {id:"key",      name:"AI Key Connect", desc:"Free Gemini key lagao",         icon:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M15 5l3 3M18 2l2.5 2.5"/>'},
+  {id:"key",      name:"AI Key Connect", desc:"Optional backup key",         icon:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M15 5l3 3M18 2l2.5 2.5"/>'},
   {id:"thumb",    name:"Thumbnail Text", desc:"Bara hook wala text",           icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'},
   {id:"tarjuma",  name:"Tarjuma",        desc:"Urdu ⇄ English jumlay",         icon:'<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>'},
   {id:"hisaab",   name:"Hisaab Helper",  desc:"Jama, tafreeq, feesad",         icon:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>'},
@@ -393,7 +395,7 @@ var PANEL_HTML = {
     '<label>Video ka topic</label><input type="text" id="t_topic" placeholder="Masalan: Babar Azam ki century">'+
     '<button class="go-btn" data-go="thumb">Text Banao</button><div class="result" id="r_thumb"></div>',
   tarjuma:
-    '<h3>Tarjuma</h3><p class="sub">Aam jumlo ka Urdu ⇄ English tarjuma. Apna jumla likho, direction chuno.</p>'+
+    '<h3>Tarjuma</h3><p class="sub">Kisi bhi jumle ka Urdu ⇄ English tarjuma — har jumla AI se, koi fixed list nahi. Apna jumla likho, direction chuno.</p>'+
     '<label>Jumla</label><textarea id="tr_text" placeholder="Masalan: Allah par bharosa rakho"></textarea>'+
     '<label>Direction</label><select id="tr_dir"><option value="u2e">Urdu / Roman Urdu → English</option><option value="e2u">English → Roman Urdu</option></select>'+
     '<button class="go-btn" data-go="tarjuma">Tarjuma Karo</button><div class="result" id="r_tarjuma"></div>',
@@ -418,7 +420,7 @@ var PANEL_HTML = {
     '<div id="vb_prog_wrap" style="display:none;margin-top:14px"><div style="height:10px;background:var(--surface2);border-radius:99px;overflow:hidden"><div id="vb_prog" style="height:100%;width:0%;background:var(--brand)"></div></div><div id="vb_status" style="margin-top:6px;font-size:.88rem;color:var(--ink2)">Ban rahi hai…</div></div>'+
     '<div class="result" id="r_videobanao"></div>',
   aivideo:
-    '<h3>AI Video (Asli AI Clip)</h3><p class="sub">Ye slideshow nahi — AI se asal harkat wali video clip banata hai (Veo/Wan model). 4 second ki clip, vertical ya landscape. Is ke liye Pollinations ki FREE key chahiye (neeche paste karo, phone mein save rehti hai).</p>'+
+    '<h3>AI Video (Asli AI Clip)</h3><p class="sub">Ye slideshow nahi — AI se asal harkat wali video clip banata hai (Veo/Wan model). 4 second ki clip, vertical ya landscape. <b>Free: haftay mein ~3 clips</b> (free account ko 1.5 pollen/week milte hain, Monday ko refresh hota hai). Is ke liye Pollinations ki FREE key chahiye (neeche paste karo, phone mein save rehti hai) — key bilkul free hai, card nahi chahiye.</p>'+
     '<label>Video kya ho? (English mein likho)</label><textarea id="av_prompt" placeholder="Masalan: a monkey swinging through a green jungle, cinematic"></textarea>'+
     '<div class="row2"><div><label>Size</label><select id="av_fmt"><option value="9:16">Vertical 9:16 (Shorts/Reels)</option><option value="16:9">Landscape 16:9</option></select></div>'+
     '<div><label>Model</label><select id="av_model"><option value="wan-fast">Wan Fast (tez)</option><option value="wan">Wan</option><option value="veo">Veo (behtar quality)</option></select></div></div>'+
@@ -427,7 +429,7 @@ var PANEL_HTML = {
     '<button class="go-btn" data-go="aivideo">AI Video Banao</button>'+
     '<div class="result" id="r_aivideo"></div>', 
   key:
-    '<h3>AI Key Connect — Gemini</h3><p class="sub">Apni FREE Gemini API key lagao to chat asli AI se chalegi. Tasveer tool bina key ke bhi chalta hai (free tareeqa). "Key save rakho" tick ho to key is phone ke browser mein mehfooz rehti hai aur agle dafa khud connect ho jati hai — key sirf tumhare phone par rehti hai, kahin aur nahi jati.</p>'+
+    '<h3>AI Key Connect — Gemini (OPTIONAL)</h3><p class="sub">Ye OPTIONAL hai — sab tools bina key ke free chalte hain. Apni FREE Gemini key lagao to free AI ki din ki limit khatam hone par backup AI mil jayega. "Key save rakho" tick ho to key is phone ke browser mein mehfooz rehti hai aur agle dafa khud connect ho jati hai — key sirf tumhare phone par rehti hai, kahin aur nahi jati.</p>'+
     '<ol class="steps"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> kholo aur Google account se sign in karo</li><li>"Create API key" dabao aur key copy karo (bilkul free hai, card nahi chahiye)</li><li>Key neeche paste kar ke Connect dabao</li></ol>'+
     '<label>Gemini API Key</label><input type="text" id="gem_key" placeholder="Apni key yahan paste karo" autocomplete="off">'+
     '<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="key_save" checked style="min-height:0"> Key is phone par save rakho (agle dafa khud connect ho jayegi)</label>'+
@@ -484,190 +486,83 @@ function need(val,label){
 function genKahani(){
   var topic=$("k_topic").value.trim(), mood=$("k_mood").value, size=$("k_size").value;
   if(!need(topic,"Topic"))return;
-  if(GEM_KEY){
-    showResult("kahani","Kahani likhi ja rahi hai…");
-    gemAsk("Topic: "+topic+". Mood: "+mood+". Length: "+(size==="long"?"lambi (taqreeban 400-500 alfaz)":"chhoti (taqreeban 200 alfaz)")+". Is topic par aik poori original kahani likho — shuru, beech, anjaam aur sabaq ke saath. Roman Urdu mein likho, dilchasp andaaz mein.", function(out){
-      if(out) showResult("kahani", out);
-      else showResult("kahani","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  var t=topic.charAt(0).toUpperCase()+topic.slice(1);
-  var openers={
-    jazbaati:"Aik chhote se sheher mein rehne wala "+topic+" apni zindagi ke sab se mushkil dinon se guzar raha tha. Har subah aik nayi umeed hoti, aur har shaam aik naya imtihaan.",
-    romantic:"Chandni raat thi, aur "+topic+" ki zindagi mein pehli dafa koi aisa aya tha jis ne us ke dil ki khamoshi ko samajh liya tha.",
-    "sabaq amoz":"Kisi gaon mein "+topic+" rehta tha. Log use aam sa samajhte thay, lekin us ke andar aik aisi khoobi chhupi thi jo waqt par sab ke kaam anay wali thi.",
-    "pur-israr":"Us raat sab so rahe thay, lekin "+topic+" ki ankhon se neend koson door thi. Bahar se anay wali ajeeb si awaz ne us ki zindagi hamesha ke liye badal di."
-  };
-  var mid="Phir aik din aisa waqia hua jis ne sab kuch ulta kar diya. Mushkilein barhti gayin, apne paraye ka pata chalne laga, aur har qadam par sabr ka imtihaan hua. Lekin haar manna is kahani ka hissa hi nahi tha — mehnat, dua aur sachai ne rasta banana shuru kar diya.";
-  var mid2="Waqt guzarta gaya. Jo log kal tak shak karte thay, wohi aaj hairan thay. Chhoti chhoti kamyabiyan bari tabdeeli ki buniyad ban gayin, aur dil mein chhupi umeed ab roshni ban kar sab ke samne anay lagi.";
-  var end="Aakhir mein wohi hua jo hona chahiye tha — sach aur sabr ki jeet hui. Is kahani ka sabaq saaf hai: halaat chahe jaise bhi hon, jo insaan himmat nahi harta, Allah us ke liye rasta zaroor nikalta hai.\n\n— Khatam —\nApko ye kahani kaisi lagi? Comment mein zaroor batayein.";
-  var body=openers[mood]+"\n\n"+mid+(size==="long"?"\n\n"+mid2:"")+"\n\n"+end;
-  showResult("kahani", t+"\n\n"+body);
+  showResult("kahani","Kahani likhi ja rahi hai…");
+  gemAsk("Topic: "+topic+". Mood: "+mood+". Length: "+(size==="long"?"lambi (taqreeban 400-500 alfaz)":"chhoti (taqreeban 200 alfaz)")+". Is topic par aik poori original kahani likho — shuru, beech, anjaam aur sabaq ke saath. Roman Urdu mein likho, dilchasp andaaz mein.", function(out){
+    if(out==="FREE_LIMIT") showResult("kahani", FREE_LIMIT_MSG);
+    else if(out) showResult("kahani", out);
+    else showResult("kahani","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
 function genCaption(){
   var topic=$("c_topic").value.trim(), style=$("c_style").value;
   if(!need(topic,"Topic"))return;
-  if(GEM_KEY){
-    showResult("caption","Caption ban raha hai…");
-    gemAsk("Topic: "+topic+". Style: "+style+". Is topic par Facebook/YouTube post ke liye aik original caption likho (Roman Urdu, 3-4 lines), end mein aik engaging sawal jo logon ko comment par majboor kare. Sirf caption likho.", function(out){
-      if(out) showResult("caption", out);
-      else showResult("caption","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  var t=topic.charAt(0).toUpperCase()+topic.slice(1);
-  var out="";
-  if(style==="khabar") out=t+"\n\nTaza tareen update ke mutabiq ye khabar sab ki tawajjo ka markaz bani hui hai. Aap is par kya kehte hain?";
-  else if(style==="jazbaati") out=t+" 💚\n\nKuch lamhe dil ko chhoo jate hain — ye unhi mein se aik hai. Apne jazbaat comment mein zaroor share karein.\n\nAap ko sab se zyada kis cheez ne mutasir kiya?";
-  else if(style==="funny") out=t+" 😄\n\nYe dekh kar hansi rokna mushkil hai! Apne dost ko tag karo jo bilkul aisa hi hai.\n\nSach batao, tum bhi aise hi karte ho na?";
-  else out=t+"\n\nAllah hum sab ko hidayat aur apni rehmat se nawaze. Ameen.\n\nIs post ko share karna sadqa-e-jariya hai. Aap ki dua kya hai? Comment mein Ameen likhein.";
-  showResult("caption",out);
+  showResult("caption","Caption ban raha hai…");
+  gemAsk("Topic: "+topic+". Style: "+style+". Is topic par Facebook/YouTube post ke liye aik original caption likho (Roman Urdu, 3-4 lines), end mein aik engaging sawal jo logon ko comment par majboor kare. Sirf caption likho.", function(out){
+    if(out==="FREE_LIMIT") showResult("caption", FREE_LIMIT_MSG);
+    else if(out) showResult("caption", out);
+    else showResult("caption","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
-function tagify(s){
-  return "#"+s.replace(/[^a-zA-Z0-9 ]/g,"").trim().split(/\s+/).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join("");
-}
 function genHashtag(){
   var topic=$("h_topic").value.trim();
   if(!need(topic,"Topic"))return;
-  if(GEM_KEY){
-    showResult("hashtag","Hashtags ban rahe hain…");
-    gemAsk("Topic: "+topic+". Is topic ke liye 14 best hashtags do — aik line mein, space se alag. Mix karo: topic-specific + viral + Pakistan.", function(out){
-      if(out) showResult("hashtag", out);
-      else showResult("hashtag","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  var base=tagify(topic.toLowerCase());
-  var pool={
-    cricket:["#Cricket","#PakistanCricket","#PCB","#CricketLovers","#MatchDay","#CricketFever"],
-    islamic:["#Islam","#IslamicPosts","#Deen","#Quran","#Hadees","#Muslim"],
-    islam:["#Islam","#IslamicPosts","#Deen","#Quran","#Hadees","#Muslim"],
-    food:["#Food","#Foodie","#FoodLover","#DesiFood","#LahoreFood"],
-    news:["#News","#BreakingNews","#Pakistan","#TazaKhabar","#Headlines"],
-    facts:["#Facts","#WorldFacts","#DidYouKnow","#AmazingFacts","#Knowledge"],
-    kahani:["#Kahani","#UrduKahani","#Story","#UrduStory","#Stories"]
-  };
-  var extra=["#Viral","#Trending","#Pakistan","#Urdu","#ForYou"];
-  var low=topic.toLowerCase(), picked=[];
-  Object.keys(pool).forEach(function(k){ if(low.indexOf(k)>-1) picked=picked.concat(pool[k]); });
-  var all=[base].concat(picked,extra);
-  var seen={},uniq=[];
-  all.forEach(function(x){ if(!seen[x]){seen[x]=1;uniq.push(x);} });
-  showResult("hashtag", uniq.slice(0,14).join(" "));
+  showResult("hashtag","Hashtags ban rahe hain…");
+  gemAsk("Topic: "+topic+". Is topic ke liye 14 best hashtags do — aik line mein, space se alag. Mix karo: topic-specific + viral + Pakistan.", function(out){
+    if(out==="FREE_LIMIT") showResult("hashtag", FREE_LIMIT_MSG);
+    else if(out) showResult("hashtag", out);
+    else showResult("hashtag","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
 function genVideo(){
   var topic=$("v_topic").value.trim(), plat=$("v_plat").value, len=parseInt($("v_len").value,10);
   if(!need(topic,"Topic"))return;
-  if(GEM_KEY){
-    showResult("video","Video plan ban raha hai…");
-    gemAsk("Topic: "+topic+". Platform: "+plat+". Length: ~"+len+" minute. Is topic par aik mukammal video plan banao (Roman Urdu): HOOK (pehle 5 second), TITLE, SCRIPT KA DHACHA (5 steps), TASVEEREIN (kitni aur kaisi), DESCRIPTION ki pehli 2 lines, aur AAKHRI SAWAL (comment ke liye).", function(out){
-      if(out) showResult("video", out);
-      else showResult("video","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  var t=topic.charAt(0).toUpperCase()+topic.slice(1);
-  var scenes=len*4;
-  var plan=
-"VIDEO PLAN — "+t+"\n"+
-"Platform: "+plat+"  |  Length: ~"+len+" minute\n\n"+
-"HOOK (pehle 5 second):\n\"Ruko! "+t+" ke bare mein ye baat ap ko hairan kar degi…\"\n\n"+
-"TITLE:\n"+t+" | Wo Sach Jo Koi Nahi Batata\n\n"+
-"SCRIPT KA DHACHA:\n"+
-"1. Hook — sawal ya hairan kun dawa\n"+
-"2. Pas-e-manzar — topic ka taaruf\n"+
-"3. Asal kahani / facts — har ~30 second par nayi tasveer\n"+
-"4. Sab se bari baat — climax point\n"+
-"5. Khatma — sabaq + comment wala sawal\n\n"+
-"TASVEEREIN: kul ~"+scenes+" tasveerein (har 12–15 second par aik), topic se mili julti, saaf aur bari.\n\n"+
-"DESCRIPTION (pehli 2 lines):\n"+t+" ki mukammal kahani aur wo facts jo ap ne pehle kabhi nahi sune. Video achi lage to page ko follow zaroor karein.\n\n"+
-"AAKHRI SAWAL (comment ke liye):\nAp ko is mein sab se hairan kun baat konsi lagi?";
-  showResult("video",plan);
+  showResult("video","Video plan ban raha hai…");
+  gemAsk("Topic: "+topic+". Platform: "+plat+". Length: ~"+len+" minute. Is topic par aik mukammal video plan banao (Roman Urdu): HOOK (pehle 5 second), TITLE, SCRIPT KA DHACHA (5 steps), TASVEEREIN (kitni aur kaisi), DESCRIPTION ki pehli 2 lines, aur AAKHRI SAWAL (comment ke liye).", function(out){
+    if(out==="FREE_LIMIT") showResult("video", FREE_LIMIT_MSG);
+    else if(out) showResult("video", out);
+    else showResult("video","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
 function genThumb(){
   var topic=$("t_topic").value.trim();
   if(!need(topic,"Topic"))return;
-  if(GEM_KEY){
-    showResult("thumb","Thumbnail text ban raha hai…");
-    gemAsk("Topic: "+topic+". Is video ke thumbnail ke liye bara, chhota aur zabardast hook text do — max 2 lines, 3-4 words per line, GOLD/WHITE rang ke liye. Saath 4 hook words bhi do (jaise HAIRAN KUN!).", function(out){
-      if(out) showResult("thumb", out);
-      else showResult("thumb","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  var t=topic.toUpperCase();
-  var words=t.split(/\s+/);
-  var line1=words.slice(0,2).join(" "), line2=words.slice(2,4).join(" ");
-  var out=
-"THUMBNAIL TEXT (bara, GOLD ya WHITE rang, 2 lines max):\n\n"+
-"Line 1: "+(line1||t)+"\n"+
-(line2?("Line 2: "+line2+"\n"):"")+
-"\nHook words jo chal sakte hain:\n• HAIRAN KUN!\n• YAQEEN NAHI AYEGA\n• PEHLI DAFA\n• ASAL SACH\n\n"+
-"Note: text tasveer ke sab se saaf hisse par rakho, phone ki chhoti screen par parh kar check kar lo.";
-  showResult("thumb",out);
+  showResult("thumb","Thumbnail text ban raha hai…");
+  gemAsk("Topic: "+topic+". Is video ke thumbnail ke liye bara, chhota aur zabardast hook text do — max 2 lines, 3-4 words per line, GOLD/WHITE rang ke liye. Saath 4 hook words bhi do (jaise HAIRAN KUN!).", function(out){
+    if(out==="FREE_LIMIT") showResult("thumb", FREE_LIMIT_MSG);
+    else if(out) showResult("thumb", out);
+    else showResult("thumb","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
-/* Tarjuma dictionary */
-var DICT=[
-["allah par bharosa rakho","Trust in Allah"],
-["mehnat kabhi zaya nahi jati","Hard work never goes to waste"],
-["sabr ka phal meetha hota hai","The fruit of patience is sweet"],
-["waqt sab se bara ustad hai","Time is the greatest teacher"],
-["sach hamesha jeetta hai","Truth always wins"],
-["muskurahat sadqa hai","A smile is charity"],
-["ilm sab se bari dolat hai","Knowledge is the greatest wealth"],
-["maa ki dua kabhi khali nahi jati","A mother's prayer never goes unanswered"],
-["jo booge wahi katoge","You reap what you sow"],
-["umeed kabhi mat chhoro","Never lose hope"],
-["shukriya","Thank you"],
-["khuda hafiz","Goodbye (may Allah protect you)"],
-["kaise ho","How are you"],
-["main theek hoon","I am fine"],
-["mubarak ho","Congratulations"],
-["trust in allah","Allah par bharosa rakho"],
-["hard work never goes to waste","Mehnat kabhi zaya nahi jati"],
-["never lose hope","Umeed kabhi mat chhoro"],
-["how are you","Kaise ho"],
-["i am fine","Main theek hoon"],
-["thank you","Shukriya"],
-["congratulations","Mubarak ho"],
-["a smile is charity","Muskurahat sadqa hai"],
-["time is the greatest teacher","Waqt sab se bara ustad hai"],
-["knowledge is the greatest wealth","Ilm sab se bari dolat hai"]
-];
 function genTarjuma(){
   var txt=$("tr_text").value.trim(), dir=$("tr_dir").value;
   if(!need(txt,"Jumla"))return;
-  var low=txt.toLowerCase().replace(/[.?!,]/g,"").trim();
-  var found=null;
-  for(var i=0;i<DICT.length;i++){
-    if(dir==="u2e" && DICT[i][0]===low) found=DICT[i][1];
-    if(dir==="e2u" && DICT[i][1].toLowerCase()===low) found=DICT[i][0];
-  }
-  if(found){ showResult("tarjuma","Tarjuma:\n"+found.charAt(0).toUpperCase()+found.slice(1)); return; }
-  if(GEM_KEY){
-    showResult("tarjuma","Tarjuma ho raha hai…");
-    var q = dir==="u2e" ? ("Is Roman Urdu jumle ka English mein exact tarjuma karo, sirf tarjuma likho: "+txt) : ("Is English jumle ka Roman Urdu mein exact tarjuma karo, sirf tarjuma likho: "+txt);
-    gemAsk(q, function(out){
-      if(out) showResult("tarjuma","Tarjuma:\n"+out);
-      else showResult("tarjuma","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  showResult("tarjuma","Is jumle ka exact tarjuma mere paas abhi nahi hai — AI key lagao to har jumle ka tarjuma milega (AI Key Connect se free Gemini key lagao).\n\nYe jumlay try karo (copy karke likho):\n• Mehnat kabhi zaya nahi jati\n• Allah par bharosa rakho\n• Sabr ka phal meetha hota hai\n• Umeed kabhi mat chhoro\n• Muskurahat sadqa hai\n• Waqt sab se bara ustad hai");
+  showResult("tarjuma","Tarjuma ho raha hai…");
+  var q = dir==="u2e" ? ("Is Roman Urdu jumle ka English mein exact tarjuma karo, sirf tarjuma likho: "+txt) : ("Is English jumle ka Roman Urdu mein exact tarjuma karo, sirf tarjuma likho: "+txt);
+  gemAsk(q, function(out){
+    if(out==="FREE_LIMIT") showResult("tarjuma", FREE_LIMIT_MSG);
+    else if(out) showResult("tarjuma","Tarjuma:\n"+out);
+    else showResult("tarjuma","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
 function genHisaab(){
   var txt=$("m_text").value.trim();
   if(!need(txt,"Hisaab"))return;
   var res=calc(txt);
-  showResult("hisaab", res || "Samajh nahi aya. Is tarah likho:\n• 450 + 275\n• 2500 ka 15%\n• 1200 / 4\n• 300 x 6");
+  if(res){ showResult("hisaab", res); return; }
+  showResult("hisaab","Hisaab ho raha hai…");
+  gemAsk("Ye hisaab ka sawal hai. Roman Urdu mein step-by-step jawab do, sirf jawab aur tareeqa likho: "+txt, function(out){
+    if(out==="FREE_LIMIT") showResult("hisaab", FREE_LIMIT_MSG);
+    else if(out) showResult("hisaab", out);
+    else showResult("hisaab", "Samajh nahi aya. Is tarah likho:\n• 450 + 275\n• 2500 ka 15%\n• 1200 / 4\n• 300 x 6");
+  });
 }
+
 function calc(txt){
   var s=txt.toLowerCase().replace(/,/g,"").trim();
   var pm=s.match(/([\d.]+)\s*(?:ka|of)\s*([\d.]+)\s*%/);
@@ -685,30 +580,14 @@ function calc(txt){
 }
 function trimNum(n){ return (Math.round(n*100)/100).toLocaleString("en-US"); }
 
-var IDEA_BANK={
-  facts:["Duniya ka sab se gehra samundar — Mariana Trench","Wo sheher jahan 6 mahine raat rehti hai","Octopus ke 3 dil hote hain — kaise?","Duniya ki sab se purani university","Wo jazeera jahan saanp hi saanp hain","Insani jism ke hairan kun facts","Sab se tez daurne wala parinda"],
-  islamic:["Hazrat Yusuf (AS) ka sabr wala waqia","Hazrat Khadija (RA) ki zindagi","Makkah ki tameer ki kahani","Hazrat Bilal (RA) ki azmat","Waqia-e-Karbala ka sabaq","Hazrat Ayyub (AS) ka sabr","Masjid-e-Nabvi ki tareekh"],
-  cricket:["Wo match jo aakhri ball par jeeta gaya","Pakistan ke sab se bare chase","Legends ki pehli century ki kahani","Wo bowler jis ne 10 wickets leen","World Cup ke na-bhoolne wale lamhe","Sab se tez century ka record"],
-  history:["Eiffel Tower banne ki kahani","Taj Mahal ka chhupa raaz","Rome ka zawal kaise hua","Wo khoya hua sheher jo mil gaya","Pehla insaan chand par — poori kahani","Barood ki ijaad ka waqia"],
-  animals:["Haathi apne marne walon ko kaise pehchanta hai","Penguin ki wafadari ki kahani","Wo janwar jo 3 saal so sakta hai","Sher ki zindagi ka aik din","Neelay whale ke dil ka size","Kutta insaan ka behtareen dost kyun?"],
-  story:["Wo larka jo ameer ban gaya","Maa ki dua ne zindagi badal di","Aik gaon ki purani haveli","Do doston ki wafadari","Khoya hua khazana","Aakhri train ka musafir"]
-};
-var ideaIdx={};
 function genIdea(){
   var cat=$("i_cat").value;
-  if(GEM_KEY){
-    showResult("idea","Ideas aa rahe hain…");
-    gemAsk("Category: "+cat+". Is category mein YouTube/Facebook videos ke liye 4 FRESH aur viral hone wale topics do — numbered list, har aik 1 line. Topics aise hon jo log abhi dekhna chahte hain.", function(out){
-      if(out) showResult("idea","Fresh topics:\n\n"+out+"\n\nDobara button dabao — aur ideas milenge.");
-      else showResult("idea","AI se jawab nahi aya — dobara try karo.");
-    });
-    return;
-  }
-  var bank=IDEA_BANK[cat];
-  var start=ideaIdx[cat]||0, out=[];
-  for(var i=0;i<4;i++) out.push((i+1)+". "+bank[(start+i)%bank.length]);
-  ideaIdx[cat]=(start+4)%bank.length;
-  showResult("idea","Fresh topics:\n\n"+out.join("\n")+"\n\nDobara button dabao — aur ideas milenge.");
+  showResult("idea","Ideas aa rahe hain…");
+  gemAsk("Category: "+cat+". Is category mein YouTube/Facebook videos ke liye 4 FRESH aur viral hone wale topics do — numbered list, har aik 1 line. Topics aise hon jo log abhi dekhna chahte hain.", function(out){
+    if(out==="FREE_LIMIT") showResult("idea", FREE_LIMIT_MSG);
+    else if(out) showResult("idea","Fresh topics:\n\n"+out+"\n\nDobara button dabao — aur ideas milenge.");
+    else showResult("idea","AI se jawab nahi aya — dobara try karo.");
+  });
 }
 
 /* ================= GEMINI (asli AI) ================= */
@@ -764,13 +643,13 @@ function connectKey(){
   GEM_KEY=k;
   gemTry(TEXT_MODELS,{contents:[{role:"user",parts:[{text:"Sirf ye likho: OK"}]}]})
     .then(function(res){
-      if(gemText(res.json)){ CHAT_MODEL=res.model; st.className="key-status show ok"; st.textContent="✓ Key connect ho gayi! Ab chat mein asli Gemini AI jawab dega, aur Tasveer tool bhi tayyar hai."; toast("AI connect ho gaya");
+      if(gemText(res.json)){ CHAT_MODEL=res.model; st.className="key-status show ok"; st.textContent="✓ Key connect ho gayi! Ye backup ke tor par save ho gayi — free AI ki din ki limit khatam ho to Gemini se jawab milega."; toast("AI connect ho gaya");
         try{ if($("key_save") && $("key_save").checked){ localStorage.setItem("amir_ai_gem_key",k); } else { localStorage.removeItem("amir_ai_gem_key"); } }catch(e){} }
       else { st.textContent="Key se jawab nahi aya — dobara try karo."; GEM_KEY=""; }
     })
     .catch(function(err){ GEM_KEY=""; st.textContent="Connect nahi hua: "+err.message+" — key check kar ke dobara try karo. (Free quota khatam ho to kuch dair baad try karo.)"; });
 }
-/* Tasveer — FREE tareeqa (Pollinations, bina key ke) pehle; na chale to Gemini (billing key). Free limit: aik tasveer ke baad agli ke liye 45 second ka waqfa. */
+/* Tasveer — FREE tareeqa (Pollinations, bina key ke) pehle; na chale to Gemini (agar key lagi ho). Free limit: aik tasveer ke baad agli ke liye 45 second ka waqfa. */
 function showGenImage(r,p,src){
   r.innerHTML="";
   var img=document.createElement("img"); img.className="gen-img"; img.src=src; img.alt=p;
@@ -861,82 +740,73 @@ function genAIVideo(){
       else { r.textContent="Video nahi bani: "+err.message+" — dobara try karo."; }
     });
 }
-/* Asli AI se aik sawal — tools ke liye (chat history se alag). Key na ho to cb(null). */
+/* ================= FREE AI (Pollinations text — bina key, bina signup) =================
+   Free limit: aik IP par din mein 100 jawab (00:00 UTC / subah 5 baje PKT reset hota hai).
+   Limit lage to FREE_LIMIT signal milta hai — Gemini key lagi ho to woh backup try hoti hai. */
+var FREE_LIMIT_MSG="Aaj ki free limit khatam ho gayi hai — free AI aik din mein 100 jawab deta hai (har IP par). Kal subah 5 baje (Pakistan time) limit dobara khul jayegi, phir se try karo. (Agar abhi chahiye to AI Key Connect se apni FREE Gemini key lagao — wo alag free quota hai.)";
+function freeText(prompt){
+  var url="https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai-fast";
+  return fetch(url).then(function(resp){
+    if(resp.status===402){ var e=new Error("FREE_LIMIT"); e.freeLimit=true; throw e; }
+    if(!resp.ok){ throw new Error("HTTP "+resp.status); }
+    return resp.text();
+  }).then(function(t){
+    t=(t||"").trim();
+    if(!t) throw new Error("empty");
+    return t;
+  });
+}
+/* Asli AI se aik sawal — tools ke liye (chat history se alag). Pehle FREE Pollinations, na chale to Gemini key (agar lagi ho). */
 function gemAsk(prompt, cb){
-  if(!GEM_KEY){ cb(null); return; }
-  gemTry(TEXT_MODELS,{
-    systemInstruction:{parts:[{text:"Tum Amir AI ho — Roman Urdu mein jawab do (Urdu, Latin letters), mukhtasar aur saaf. User ka naam Amir hai, Lahore mein food delivery rider hai, YouTube/Facebook channels chalata hai (cricket, Islamic kahani, world facts)."}]},
-    contents:[{role:"user",parts:[{text:prompt}]}]
-  }).then(function(res){
-    var out=gemText(res.json);
-    cb(out||null);
-  }).catch(function(){ cb(null); });
+  freeText(prompt).then(function(out){ cb(out); }).catch(function(err){
+    if(GEM_KEY){
+      gemTry(TEXT_MODELS,{
+        systemInstruction:{parts:[{text:"Tum Amir AI ho — Roman Urdu mein jawab do (Urdu, Latin letters), mukhtasar aur saaf. User ka naam Amir hai, Lahore mein food delivery rider hai, YouTube/Facebook channels chalata hai (cricket, Islamic kahani, world facts)."}]},
+        contents:[{role:"user",parts:[{text:prompt}]}]
+      }).then(function(res){
+        var out=gemText(res.json);
+        cb(out||null);
+      }).catch(function(){ cb(null); });
+    } else if(err && err.freeLimit){
+      cb("FREE_LIMIT");
+    } else {
+      cb(null);
+    }
+  });
 }
 function geminiChat(text,cb){
   gemHistory.push({role:"user",parts:[{text:text}]});
   if(gemHistory.length>16) gemHistory=gemHistory.slice(gemHistory.length-16);
-  gemTry(chatModels(),{
-    systemInstruction:{parts:[{text:"Tumhara naam Amir AI hai. Tum aik madadgar AI assistant ho jo Roman Urdu mein jawab deta hai (Urdu, Latin letters mein), bilkul dost ki tarah. Jawab mukhtasar aur saaf rakho. User ka naam Amir hai, woh Lahore mein food delivery rider hai aur YouTube/Facebook channels chalata hai (cricket, Islamic kahani, world facts). Us ke kaam ke mutabiq madad karo."}]},
-    contents:gemHistory
-  }).then(function(res){
-    CHAT_MODEL=res.model;
-    var out=gemText(res.json);
-    if(!out) throw new Error("empty");
+  var sysText="Tumhara naam Amir AI hai. Tum aik madadgar AI assistant ho jo Roman Urdu mein jawab deta hai (Urdu, Latin letters mein), bilkul dost ki tarah. Jawab mukhtasar aur saaf rakho. User ka naam Amir hai, woh Lahore mein food delivery rider hai aur YouTube/Facebook channels chalata hai (cricket, Islamic kahani, world facts). Us ke kaam ke mutabiq madad karo.";
+  var hist=gemHistory.slice(0,-1).map(function(m){ return (m.role==="user"?"Amir: ":"AI: ")+m.parts[0].text; }).join("\n");
+  var prompt=sysText+"\n\n"+(hist?("Pehli baat-cheet:\n"+hist+"\n\n"):"")+"Amir: "+text+"\nAI:";
+  freeText(prompt).then(function(out){
     gemHistory.push({role:"model",parts:[{text:out}]});
     cb(out);
   }).catch(function(err){
-    gemHistory.pop();
-    cb("Gemini se jawab nahi aya ("+err.message+").\n\nLocal jawab:\n"+brain(text));
+    if(GEM_KEY){
+      gemTry(chatModels(),{
+        systemInstruction:{parts:[{text:sysText}]},
+        contents:gemHistory
+      }).then(function(res){
+        CHAT_MODEL=res.model;
+        var out=gemText(res.json);
+        if(!out) throw new Error("empty");
+        gemHistory.push({role:"model",parts:[{text:out}]});
+        cb(out);
+      }).catch(function(){
+        gemHistory.pop();
+        cb(err && err.freeLimit ? FREE_LIMIT_MSG : "AI se jawab nahi aya — dobara try karo.");
+      });
+    } else {
+      gemHistory.pop();
+      cb(err && err.freeLimit ? FREE_LIMIT_MSG : "AI se jawab nahi aya — dobara try karo.");
+    }
   });
 }
 
 var RUNNERS={kahani:genKahani,caption:genCaption,hashtag:genHashtag,video:genVideo,thumb:genThumb,tarjuma:genTarjuma,hisaab:genHisaab,idea:genIdea,tasveer:genTasveer,key:connectKey,videobanao:genVideoBanao,aivideo:genAIVideo};
 function runTool(id){ if(RUNNERS[id]) RUNNERS[id](); }
-
-/* ================= CHAT BRAIN ================= */
-function brain(raw){
-  var s=" "+raw.toLowerCase().trim()+" ";
-  /* hisaab pehle check */
-  var c=calc(raw);
-  if(c && /[\d]/.test(raw) && /[%+\-*/x×]| ka | of /.test(" "+raw.toLowerCase()+" ")) return "Hisaab:\n"+c;
-  if(/(salam|assalam|hello|hi|aoa)\b/.test(s)) return "Wa Alaikum Assalam! Khush amdeed. Batao aaj kya karna hai — kahani, caption, video plan, tarjuma ya koi sawal? Left side se tool bhi chun sakte ho.";
-  if(s.indexOf("kahani")>-1 || s.indexOf("story")>-1 || s.indexOf("sunao")>-1){
-    return "Zaroor! Aik chhoti si kahani:\n\nAik gaon mein aik budha kisan rehta tha. Log kehte thay us ke paas kuch nahi, lekin us ke paas sab se qeemti cheez thi — sabr. Aik saal baarish na hui, faslein sookh gayin. Sab ne gaon chhor diya, lekin woh raha, zameen ki khidmat karta raha. Agle saal itni baarish hui ke us ki zameen ne sab se zyada fasal di.\n\nSabaq: mushkil waqt mein rukne wala hi asal jeetne wala hota hai.\n\nLambi kahani chahiye to left se Kahani Writer tool kholo — topic aur mood ke saath poori kahani ban jayegi.";
-  }
-  if(s.indexOf("caption")>-1){
-    if(s.indexOf("cricket")>-1) return "Cricket caption tayyar hai:\n\nPakistan ki shandar jeet! 🇵🇰\nYe lamha har Pakistani ke dil ke qareeb hai. Team ne aaj sabit kar diya ke mehnat aur jazba kabhi haar nahi manta.\n\nAap ke khayal mein aaj ka asal hero kon tha? Comment mein batayein.\n\nAur chahiye to Caption Maker tool se kisi bhi topic par bana lo.";
-    return "Caption chahiye to topic bata do, ya left se Caption Maker tool kholo — wahan style (khabar, jazbaati, funny, islamic) chun kar caption ban jayega. Masalan likho: \"caption banao: petrol mehnga ho gaya\"";
-  }
-  if(s.indexOf("petrol")>-1) return "Petrol par post tayyar hai:\n\nPetrol ki qeemat mein tabdeeli — awam par kya asar parega?\nMehngai ke is daur mein har ropay ki qeemat hai. Hukumat ko awam ko relief dena chahiye.\n\nAap ke sheher mein petrol kitne ka mil raha hai? Comment mein batayein.";
-  if(s.indexOf("idea")>-1 || s.indexOf("topic")>-1 || s.indexOf("video")>-1){
-    return "Video ke liye ye topics garam hain:\n\n1. Duniya ka sab se gehra samundar\n2. Wo sheher jahan 6 mahine raat rehti hai\n3. Hazrat Ayyub (AS) ka sabr\n4. Pakistan ke sab se bare chase\n5. Haathi ki yaaddasht ka raaz\n\nPoora plan (hook, title, script dhacha) chahiye to Video Planner tool kholo. Sirf topics chahiye to Idea Generator hai.";
-  }
-  if(s.indexOf("tarjuma")>-1 || s.indexOf("translate")>-1 || s.indexOf("english mein")>-1){
-    var m=raw.split(":"); var part=(m.length>1?m.slice(1).join(":"):raw).trim();
-    var low=part.toLowerCase().replace(/[.?!,]/g,"").trim(), found=null;
-    for(var i=0;i<DICT.length;i++){ if(DICT[i][0]===low) found=DICT[i][1]; }
-    if(found) return "Tarjuma:\n\""+part+"\" → \""+found.charAt(0).toUpperCase()+found.slice(1)+"\"";
-    return "Tarjuma ke liye Tarjuma tool kholo (left side) — wahan aam jumlo ka Urdu ⇄ English tarjuma milta hai. Masalan: \"Mehnat kabhi zaya nahi jati\" → \"Hard work never goes to waste\".";
-  }
-  if(s.indexOf("hashtag")>-1) return "Hashtag Maker tool kholo aur topic likho — set tayyar mil jayega. Masalan cricket ke liye: #Cricket #PakistanCricket #MatchDay #CricketFever #Viral";
-  if(s.indexOf("thumbnail")>-1) return "Thumbnail ke liye bara GOLD ya WHITE text rakho, max 2 lines, 3–4 words. Hook words: HAIRAN KUN! / ASAL SACH / PEHLI DAFA. Poora text banwana hai to Thumbnail Text tool kholo.";
-  if(s.indexOf("shukriya")>-1 || s.indexOf("thank")>-1) return "Koi baat nahi, ye to mera kaam hai! Aur kuch chahiye to bas likh do.";
-  if(s.indexOf("kon ho")>-1 || s.indexOf("tumhara naam")>-1 || s.indexOf("who are you")>-1) return "Main Amir AI hoon — tumhara apna AI assistant, isi app ke andar chalta hoon. Kahani likhna, caption banana, video plan, tarjuma, hisaab — ye sab main yahin kar deta hoon. Bas apna kaam likh do.";
-  if(s.indexOf("cricket")>-1) return "Cricket ki baat ho to maza hi alag hai! 🏏\nCaption chahiye to likho \"cricket par caption banao\", video ideas chahiye to Idea Generator mein Cricket category hai. Koi record ya match ki baat karni hai to woh bhi batao.";
-  if(s.indexOf("khana")>-1 || s.indexOf("recipe")>-1 || s.indexOf("biryani")>-1) return "Biryani ki simple recipe:\n\n1. Chawal ubaal lo (70% tak)\n2. Chicken masalay mein bhoon lo — pyaaz, tamatar, dahi, biryani masala\n3. Teh lagao: chawal, chicken, phir chawal\n4. Upar hara dhania, podina, tali pyaaz aur zarda rang\n5. Halki aanch par 20 minute dum\n\nMazay karo! Aur koi recipe chahiye to batao.";
-  if(s.indexOf("dua")>-1 || s.indexOf("hadees")>-1) return "Sahih Bukhari ki mashhoor hadees:\n\n\"Aamaal ka daromadar niyyaton par hai, aur har shakhs ko wohi milega jis ki us ne niyyat ki.\"\n— Sahih al-Bukhari, Hadees 1\n\nAllah hum sab ki niyyatein saaf rakhe. Ameen.";
-  if(s.indexOf("mazaq")>-1 || s.indexOf("joke")>-1 || s.indexOf("hansao")>-1) return "Aik mazahiya baat 😄\n\nTeacher: \"Agar tumhare paas 10 ropay hon aur tum bhai se 10 aur maang lo to kul kitne hue?\"\nBacha: \"Sir, 10. Mera bhai mujhe kabhi nahi deta!\"";
-  if(s.indexOf("mosam")>-1 || s.indexOf("weather")>-1) return "Mosam ki live maloomat mere paas yahan nahi aati — phone ke weather app mein Lahore ka aaj ka mosam sab se sahi milega. Aam tor par is mausam mein Lahore mein sardiyan shuru ho jati hain, subah dhund bhi par sakti hai.";
-  if(s.indexOf("madad")>-1 || s.indexOf("help")>-1 || s.indexOf("kya kar sakte")>-1 || s.indexOf("function")>-1){
-    return "Main ye sab kar sakta hoon:\n\n• AI Chat — har sawal ka jawab\n• Kahani Writer — topic se poori kahani\n• Caption Maker — post ke captions\n• Hashtag Maker — topic ke hashtags\n• Video Planner — hook, title, script plan\n• Tasveer Banao — AI se image (Gemini key ke saath)\n• Thumbnail Text — bara hook text\n• Tarjuma — Urdu ⇄ English jumlay\n• Hisaab Helper — jama, tafreeq, feesad\n• Idea Generator — channel topics\n• AI Key Connect — free Gemini key lagao, chat asli AI ban jayegi\n\nTools mein se tool chuno ya seedha chat mein apna kaam likh do.";
-  }
-  var fallbacks=[
-    "Samajh gaya. Is par behtar jawab ke liye thori tafseel bata do — ya left side ke tools try karo: Kahani Writer, Caption Maker, Video Planner aur Tarjuma tumhare roz ke kaam ke liye hain. Apna sawal doosray alfaz mein likh kar bhi dekh sakte ho.",
-    "Acha sawal hai. Main is par ye keh sakta hoon: pehle apna maqsad saaf karo, phir chhote chhote steps mein kaam karo — yehi har mushkil ka hal hai. Agar ye kisi khaas kaam ke liye hai (post, video, kahani), to topic bata do, main tayyar kar deta hoon.",
-    "Theek hai! Agar ye kisi post ya video ke liye hai to topic likh do — caption, hashtags aur poora plan bana dunga. Warna apna sawal thora aur wazeh kar do, main phir jawab deta hoon."
-  ];
-  return fallbacks[Math.floor(Math.random()*fallbacks.length)];
-}
 
 /* ================= CHAT UI ================= */
 var messages=$("messages"), input=$("input");
@@ -976,13 +846,7 @@ function sendChat(){
   addMsg(text,"user");
   input.value=""; input.style.height="auto";
   showTyping();
-  if(GEM_KEY){
-    geminiChat(text,function(reply){ hideTyping(); addMsg(reply,"bot"); });
-  } else {
-    var reply=brain(text);
-    var delay=600+Math.min(reply.length*4,900);
-    setTimeout(function(){ hideTyping(); addMsg(reply,"bot"); },delay);
-  }
+  geminiChat(text,function(reply){ hideTyping(); addMsg(reply,"bot"); });
 }
 $("sendBtn").addEventListener("click",sendChat);
 input.addEventListener("keydown",function(e){

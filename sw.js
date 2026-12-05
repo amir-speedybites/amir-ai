@@ -1,5 +1,5 @@
 /* Amir AI — service worker: page hamesha taaza (network-first), baaki files cache-first. */
-var CACHE = "amir-ai-v2";
+var CACHE = "amir-ai-v3";
 var SHELL = [
   "./",
   "./index.html",
