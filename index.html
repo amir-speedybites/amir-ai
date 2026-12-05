@@ -401,7 +401,7 @@ var PANEL_HTML = {
     '<label>Hisaab</label><input type="text" id="m_text" placeholder="Masalan: 2500 ka 15% ya 450 + 275">'+
     '<button class="go-btn" data-go="hisaab">Hisaab Karo</button><div class="result" id="r_hisaab"></div>',
   tasveer:
-    '<h3>Tasveer Banao (AI Image)</h3><p class="sub">Jo manzar chahiye English ya Roman Urdu mein likho — Gemini AI tasveer bana dega. Is ke liye pehle AI Key Connect karna zaroori hai.</p>'+
+    '<h3>Tasveer Banao (AI Image)</h3><p class="sub">Jo manzar chahiye English ya Roman Urdu mein likho — free tareeqe se tasveer ban jayegi, key ki zaroorat nahi. Aik tasveer ke baad agli ke liye 45 second rukna parega.</p>'+
     '<label>Tasveer ki tafseel (prompt)</label><textarea id="img_prompt" placeholder="Masalan: a beautiful sunset over Lahore, Badshahi Mosque, golden light"></textarea>'+
     '<button class="go-btn" data-go="tasveer">Tasveer Banao</button><div class="result" id="r_tasveer"></div>',
   videobanao:
@@ -417,7 +417,7 @@ var PANEL_HTML = {
     '<div id="vb_prog_wrap" style="display:none;margin-top:14px"><div style="height:10px;background:var(--surface2);border-radius:99px;overflow:hidden"><div id="vb_prog" style="height:100%;width:0%;background:var(--brand)"></div></div><div id="vb_status" style="margin-top:6px;font-size:.88rem;color:var(--ink2)">Ban rahi hai…</div></div>'+
     '<div class="result" id="r_videobanao"></div>', 
   key:
-    '<h3>AI Key Connect — Gemini</h3><p class="sub">Apni FREE Gemini API key lagao to chat asli AI se chalegi aur Tasveer tool bhi khul jayega. "Key save rakho" tick ho to key is phone ke browser mein mehfooz rehti hai aur agle dafa khud connect ho jati hai — key sirf tumhare phone par rehti hai, kahin aur nahi jati.</p>'+
+    '<h3>AI Key Connect — Gemini</h3><p class="sub">Apni FREE Gemini API key lagao to chat asli AI se chalegi. Tasveer tool bina key ke bhi chalta hai (free tareeqa). "Key save rakho" tick ho to key is phone ke browser mein mehfooz rehti hai aur agle dafa khud connect ho jati hai — key sirf tumhare phone par rehti hai, kahin aur nahi jati.</p>'+
     '<ol class="steps"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> kholo aur Google account se sign in karo</li><li>"Create API key" dabao aur key copy karo (bilkul free hai, card nahi chahiye)</li><li>Key neeche paste kar ke Connect dabao</li></ol>'+
     '<label>Gemini API Key</label><input type="text" id="gem_key" placeholder="Apni key yahan paste karo" autocomplete="off">'+
     '<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="key_save" checked style="min-height:0"> Key is phone par save rakho (agle dafa khud connect ho jayegi)</label>'+
@@ -703,36 +703,57 @@ function connectKey(){
     })
     .catch(function(err){ GEM_KEY=""; st.textContent="Connect nahi hua: "+err.message+" — key check kar ke dobara try karo. (Free quota khatam ho to kuch dair baad try karo.)"; });
 }
-function genTasveer(){
-  var p=$("img_prompt").value.trim(), r=$("r_tasveer");
-  if(!need(p,"Prompt"))return;
-  r.className="result show"; r.innerHTML="";
-  r.textContent = GEM_KEY ? "Tasveer ban rahi hai… 20–40 second lag sakte hain." : "Pehle AI Key Connect karo — bina key ke tasveer nahi ban sakti. Upar tools mein \"AI Key Connect\" kholo, free key lagao, phir wapas ao.";
-  if(!GEM_KEY) return;
+/* Tasveer — FREE tareeqa (Pollinations, bina key ke) pehle; na chale to Gemini (billing key). Free limit: aik tasveer ke baad agli ke liye 45 second ka waqfa. */
+function showGenImage(r,p,src){
+  r.innerHTML="";
+  var img=document.createElement("img"); img.className="gen-img"; img.src=src; img.alt=p;
+  var a=document.createElement("a"); a.href=src; a.download="ai-tasveer.png"; a.className="mini-btn"; a.textContent="Download karo"; a.style.display="inline-block"; a.style.textDecoration="none";
+  r.appendChild(img); r.appendChild(a); lastGenImage=src;
+}
+function genTasveerGemini(p,r){
+  if(!GEM_KEY){ r.textContent="Tasveer nahi bani — free wala tareeqa bhi nahi chala aur Gemini key bhi nahi lagi. Thori dair baad dobara try karo."; return; }
   gemTry(IMAGE_MODELS,{contents:[{role:"user",parts:[{text:p}]}],generationConfig:{responseModalities:["TEXT","IMAGE"]}})
     .then(function(res){
       var j=res.json;
       var parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content.parts)||[], done=false;
       for(var i=0;i<parts.length;i++){
         var d=parts[i].inlineData||parts[i].inline_data;
-        if(d && d.data){
-          var src="data:"+(d.mimeType||d.mime_type||"image/png")+";base64,"+d.data;
-          r.innerHTML="";
-          var img=document.createElement("img"); img.className="gen-img"; img.src=src; img.alt=p;
-          var a=document.createElement("a"); a.href=src; a.download="ai-tasveer.png"; a.className="mini-btn"; a.textContent="Download karo"; a.style.display="inline-block"; a.style.textDecoration="none";
-          r.appendChild(img); r.appendChild(a); done=true; lastGenImage=src; break;
-        }
+        if(d && d.data){ showGenImage(r,p,"data:"+(d.mimeType||d.mime_type||"image/png")+";base64,"+d.data); done=true; break; }
       }
       if(!done) r.textContent="Tasveer nahi bani — prompt thora badal kar dobara try karo.";
     })
-    .catch(function(err){
-      var m=String(err.message||"");
-      if(/quota|429|exceeded|limit|resource-exhausted/i.test(m)){
-        r.textContent="Free key se tasveer nahi ban sakti — Google ne image banane ka free quota band kar diya hai (limit 0). Billing lagao to banegi, ya Video Banao mein apni gallery ki photos use karo.";
-      } else {
-        r.textContent="Masla aya: "+err.message;
-      }
-    });
+    .catch(function(err){ r.textContent="Tasveer nahi bani: "+err.message+" — thori dair baad dobara try karo."; });
+}
+function genTasveer(){
+  var p=$("img_prompt").value.trim(), r=$("r_tasveer");
+  if(!need(p,"Prompt"))return;
+  r.className="result show"; r.innerHTML="";
+  r.textContent="Tasveer ban rahi hai… 20–40 second lag sakte hain. (Free tareeqa — aik tasveer ke baad agli ke liye 45 second ka waqfa.)";
+  var seed=Math.floor(Math.random()*1000000);
+  var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width=1024&height=1024&nologo=true&seed="+seed;
+  function attempt(waitMs, retried){
+    setTimeout(function(){
+      fetch(url).then(function(resp){
+        if(resp.status===402){ var e=new Error("free limit"); e.retry=true; throw e; }
+        if(!resp.ok){ throw new Error("HTTP "+resp.status); }
+        return resp.blob();
+      }).then(function(blob){
+        if(!/^image\//.test(blob.type||"")){ throw new Error("image nahi mili"); }
+        showGenImage(r,p,URL.createObjectURL(blob));
+      }).catch(function(err){
+        if(err && err.retry && !retried){
+          r.textContent="Free limit — 45 second ruk kar dobara try ho raha hai…";
+          attempt(45000, true);
+        } else if(GEM_KEY){
+          r.textContent="Free wala tareeqa nahi chala — Gemini se try ho raha hai…";
+          genTasveerGemini(p,r);
+        } else {
+          r.textContent="Tasveer nahi bani — thori dair baad dobara try karo.";
+        }
+      });
+    }, waitMs||0);
+  }
+  attempt(0, false);
 }
 function geminiChat(text,cb){
   gemHistory.push({role:"user",parts:[{text:text}]});
