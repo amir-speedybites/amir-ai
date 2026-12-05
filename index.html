@@ -678,7 +678,7 @@ function gemTry(models,body){
       .then(function(j){ return {json:j,model:models[i]}; })
       .catch(function(err){
         i++;
-        if(i<models.length && /no longer available|not found|not supported/i.test(err.message)) return attempt();
+        if(i<models.length && /no longer available|not found|not supported|quota|429|exceeded|resource-exhausted/i.test(err.message)) return attempt();
         throw err;
       });
   }
@@ -725,7 +725,14 @@ function genTasveer(){
       }
       if(!done) r.textContent="Tasveer nahi bani — prompt thora badal kar dobara try karo.";
     })
-    .catch(function(err){ r.textContent="Masla aya: "+err.message; });
+    .catch(function(err){
+      var m=String(err.message||"");
+      if(/quota|429|exceeded|limit|resource-exhausted/i.test(m)){
+        r.textContent="Free key se tasveer nahi ban sakti — Google ne image banane ka free quota band kar diya hai (limit 0). Billing lagao to banegi, ya Video Banao mein apni gallery ki photos use karo.";
+      } else {
+        r.textContent="Masla aya: "+err.message;
+      }
+    });
 }
 function geminiChat(text,cb){
   gemHistory.push({role:"user",parts:[{text:text}]});
@@ -942,7 +949,7 @@ function vbDrawSlide(ctx,W,H,slide,caption,title,progress){
   if(caption){ ctx.font="600 "+Math.round(W*0.045)+"px 'Segoe UI',system-ui,sans-serif"; vbWrapText(ctx,caption,W/2,H*0.86,W*0.88,Math.round(W*0.06)); }
 }
 function genVideoBanao(){
-  if(!vbImages.length){ toast("Pehle photos chuno — upar se aik se zyada images select karo"); return; }
+  if(!vbImages.length){ var r0=$("r_videobanao"); if(r0){ r0.className="result show"; r0.textContent="Pehle photos chuno — upar 'Photos chuno' se gallery se aik se zyada photos select karo, phir Video Banao dabao. Bina photos ke video nahi ban sakti."; } toast("Pehle photos chuno — upar se aik se zyada images select karo"); return; }
   if(!window.MediaRecorder){ toast("Is browser mein video export nahi chalti — Chrome update karo"); return; }
   var fmt=$("vb_fmt").value.split("x"), W=parseInt(fmt[0],10), H=parseInt(fmt[1],10);
   var dur=parseFloat($("vb_dur").value);
