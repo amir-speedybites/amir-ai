@@ -1,5 +1,5 @@
-/* Amir AI — service worker: app shell cache-first, baaki network. */
-var CACHE = "amir-ai-v1";
+/* Amir AI — service worker: page hamesha taaza (network-first), baaki files cache-first. */
+var CACHE = "amir-ai-v2";
 var SHELL = [
   "./",
   "./index.html",
@@ -31,6 +31,20 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   // Sirf apni site ki files cache karo — Gemini API waghera ko chhedo mat.
   if (url.origin !== self.location.origin) return;
+  var isPage = e.request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith("index.html");
+  if (isPage) {
+    // Page hamesha taaza — network pehle, offline ho to cache.
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match(e.request, { ignoreSearch: true }); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
