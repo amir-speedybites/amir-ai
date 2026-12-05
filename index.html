@@ -857,7 +857,7 @@ function genAIVideo(){
     })
     .catch(function(err){
       if(err.message==="KEY_GHALAT"){ r.textContent="Key ghalat hai ya khatam — enter.pollinations.ai/keys se nayi free key lo aur dobara paste karo."; }
-      else if(err.message==="POLLEN_KHATAM"){ r.textContent="Free limit khatam — kal dobara try karo."; }
+      else if(err.message==="POLLEN_KHATAM"){ r.textContent="Pollen khatam — free account ko haftay mein 1.5 pollen milte hain (Monday ko refresh hota hai). Dashboard (enter.pollinations.ai) se quest rewards claim karo — pehli key par 0.25 aur video use par 1 pollen milta hai, phir 2-3 clips ban jayengi."; }
       else { r.textContent="Video nahi bani: "+err.message+" — dobara try karo."; }
     });
 }
